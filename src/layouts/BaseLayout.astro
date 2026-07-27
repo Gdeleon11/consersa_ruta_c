@@ -16,7 +16,7 @@ const {
   image = "/social-preview.jpg"
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://consersa-ruta-a.vercel.app');
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://consersa-ruta-c.vercel.app');
 ---
 
 <!DOCTYPE html>
@@ -28,11 +28,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://consersa
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts & Material Symbols -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
       rel="stylesheet"
     />
 
@@ -66,6 +70,20 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://consersa
     </main>
 
     <Footer />
+
+    <script>
+      // Header scroll background toggle
+      const header = document.querySelector('.site-header');
+      if (header) {
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 40) {
+            header.classList.add('is-scrolled');
+          } else {
+            header.classList.remove('is-scrolled');
+          }
+        }, { passive: true });
+      }
+    </script>
   </body>
 </html>
 
@@ -86,5 +104,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://consersa
     width: auto;
     height: auto;
     clip: auto;
+  }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
   }
 </style>

@@ -2,12 +2,22 @@
 
 /* Header Component */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 100;
-  background-color: var(--color-surface);
-  border-bottom: 1px solid var(--color-outline);
+  left: 0;
   width: 100%;
+  z-index: 100;
+  background-color: rgba(0, 26, 53, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background-color 0.3s ease, border-color 0.3s ease, padding 0.3s ease;
+}
+
+.site-header.is-scrolled {
+  background-color: var(--color-navy-deep);
+  border-bottom-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
 .header-inner {
@@ -25,7 +35,7 @@
 }
 
 .brand-logo img {
-  height: 48px;
+  height: 42px;
   width: auto;
   object-fit: contain;
 }
@@ -41,36 +51,40 @@
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.03em;
-  color: var(--color-text-muted);
+  color: rgba(255, 255, 255, 0.85);
   text-decoration: none;
   padding: 0.25rem 0;
   border-bottom: 2px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .nav-link:hover {
-  color: var(--color-primary);
+  color: var(--color-surface);
+  border-bottom-color: var(--color-safety-yellow);
 }
 
 .nav-link.active {
-  color: var(--color-primary);
-  border-bottom-color: var(--color-primary);
+  color: var(--color-surface);
+  border-bottom-color: var(--color-safety-yellow);
 }
 
 .platform-btn {
-  background-color: var(--color-primary);
-  color: var(--color-text-inverse);
+  background-color: var(--color-safety-yellow);
+  color: var(--color-navy-deep);
   padding: 0.625rem 1.25rem;
   border-radius: var(--radius-default);
   font-family: var(--font-display);
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 .platform-btn:hover {
-  background-color: var(--color-navy-deep);
+  background-color: var(--color-safety-yellow-hover);
 }
 
 /* Mobile Nav Drawer */
@@ -78,7 +92,7 @@
   display: none;
   background: none;
   border: none;
-  color: var(--color-primary);
+  color: var(--color-surface);
   cursor: pointer;
   padding: 8px;
 }
@@ -90,8 +104,9 @@
   width: 100%;
   max-width: 320px;
   height: 100vh;
-  background-color: var(--color-surface);
-  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+  background-color: var(--color-navy-deep);
+  color: var(--color-surface);
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.3);
   z-index: 200;
   display: flex;
   flex-direction: column;
@@ -108,7 +123,7 @@
   align-items: center;
   justify-content: space-between;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--color-outline);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
   margin-bottom: 24px;
 }
 
@@ -119,14 +134,14 @@
 }
 
 .mobile-nav-links .nav-link {
-  font-size: 1rem;
+  font-size: 1.125rem;
   padding: 8px 0;
 }
 
 .mobile-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 26, 53, 0.5);
+  background-color: rgba(0, 26, 53, 0.7);
   z-index: 150;
   opacity: 0;
   pointer-events: none;
@@ -149,52 +164,51 @@
 
 /* Section Standard Layouts */
 .section-padding {
-  padding-top: 80px;
-  padding-bottom: 80px;
+  padding-top: 96px;
+  padding-bottom: 96px;
 }
 
 @media (max-width: 768px) {
   .section-padding {
-    padding-top: 48px;
-    padding-bottom: 48px;
+    padding-top: 56px;
+    padding-bottom: 56px;
   }
 }
 
 .section-header {
-  margin-bottom: 40px;
+  margin-bottom: 48px;
 }
 
 .section-title-bordered {
   border-left: 4px solid var(--color-safety-yellow);
-  padding-left: 16px;
+  padding-left: 20px;
 }
 
-/* Standard Metric Cards */
-.metric-card {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-outline);
-  padding: 32px;
-  border-radius: var(--radius-default);
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.metric-icon {
-  color: var(--color-primary);
-  font-size: 2.5rem;
-}
-
-/* Service Bento Card */
+/* Service Card — Ruta C Editorial Style */
 .service-card {
   background-color: var(--color-surface);
   border: 1px solid var(--color-outline);
-  padding: 32px;
-  border-radius: var(--radius-lg);
+  padding: 40px;
+  border-radius: var(--radius-default);
   display: flex;
   flex-direction: column;
   height: 100%;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: var(--color-safety-yellow);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
 }
 
 .service-card:hover {
@@ -202,13 +216,48 @@
   box-shadow: var(--shadow-active);
 }
 
-.service-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--color-outline);
-  padding-bottom: 16px;
+.service-card:hover::before {
+  transform: scaleX(1);
+}
+
+.service-card-icon {
+  color: var(--color-primary);
+  font-size: 48px;
+  margin-bottom: 24px;
+}
+
+.service-card-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-primary);
   margin-bottom: 16px;
+}
+
+.service-card-desc {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  margin-bottom: 32px;
+  flex-grow: 1;
+}
+
+.service-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.service-card-link:hover {
+  color: var(--color-navy-deep);
+  text-decoration: underline;
 }
 
 /* Depot Card */
@@ -224,7 +273,7 @@
 .depot-image-wrapper {
   position: relative;
   width: 100%;
-  height: 240px;
+  height: 260px;
   background-color: var(--color-surface-container-high);
 }
 
@@ -235,7 +284,7 @@
 }
 
 .depot-content {
-  padding: 32px;
+  padding: 36px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -245,14 +294,14 @@
 .site-footer {
   background-color: var(--color-navy-deep);
   color: var(--color-text-inverse);
-  border-t: 1px solid rgba(222, 226, 230, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   margin-top: auto;
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  gap: 40px;
+  gap: 48px;
   padding-top: 64px;
   padding-bottom: 64px;
 }
@@ -270,9 +319,9 @@
 }
 
 .footer-brand img {
-  height: 40px;
+  height: 44px;
   width: auto;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .footer-title {
@@ -280,7 +329,7 @@
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--color-safety-yellow);
-  margin-bottom: 16px;
+  margin-bottom: 20px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -313,4 +362,50 @@
   align-items: center;
   font-size: 0.75rem;
   color: var(--color-text-inverse-muted);
+}
+
+/* Contact Form */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-label {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.form-input, .form-select, .form-textarea {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 12px 16px;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-default);
+  background-color: var(--color-surface);
+  color: var(--color-text-main);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(0, 43, 92, 0.1);
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
 }

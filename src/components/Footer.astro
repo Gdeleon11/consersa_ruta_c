@@ -8,50 +8,58 @@ const platformUrl = 'https://www.consersa-gua.com/';
       <!-- Brand & Company Info -->
       <div class="footer-brand">
         <img
-          src="/images/brand/consersa-logo.png"
+          src="/images/brand/consersa_logo.svg"
           alt="CONSERSA"
           width="180"
-          height="48"
+          height="44"
           loading="lazy"
-          style="filter: brightness(0) invert(1);"
         />
-        <p class="text-body-md" style="color: var(--color-text-inverse-muted); margin-top: 12px; max-width: 300px;">
-          Soluciones integrales para la gestión, almacenaje y mantenimiento de contenedores en Guatemala.
+        <p class="text-body-md" style="color: var(--color-text-inverse-muted); margin-top: 16px; max-width: 320px; line-height: 1.6;">
+          Soluciones portuarias para la gestión de contenedores. Almacenaje, inspección, limpieza y reparación en Guatemala.
         </p>
-        <div style="margin-top: 20px; display: flex; align-items: center; gap: 10px;">
-          <span style="font-size: 0.75rem; color: var(--color-text-inverse-muted); text-transform: uppercase; letter-spacing: 0.05em;">Con el respaldo de</span>
+        <div style="margin-top: 24px; display: flex; align-items: center; gap: 12px;">
+          <span style="font-size: 0.75rem; color: var(--color-text-inverse-muted); text-transform: uppercase; letter-spacing: 0.05em;">Parte de</span>
           <img
-            src="/images/brand/ultramar-logo.png"
+            src="/images/brand/ultramar_logo.svg"
             alt="Grupo Ultramar"
-            width="100"
-            height="24"
+            width="110"
+            height="26"
             loading="lazy"
-            style="filter: brightness(0) invert(1); opacity: 0.85;"
+            style="opacity: 0.9;"
           />
         </div>
       </div>
 
-      <!-- Links Column 1: Empresa -->
+      <!-- Links Column 1: Navegación -->
       <div>
-        <h3 class="footer-title">Empresa</h3>
+        <h3 class="footer-title">Navegación</h3>
         <ul class="footer-links">
           <li><a href="/">Inicio</a></li>
           <li><a href="/quienes-somos">Quiénes somos</a></li>
           <li><a href="/servicios">Servicios</a></li>
           <li><a href="/depots">Depots</a></li>
+          <li><a href="/quienes-somos#grupo-ultramar">Grupo Ultramar</a></li>
         </ul>
       </div>
 
-      <!-- Links Column 2: Soporte & Plataforma -->
+      <!-- Links Column 2: Plataforma & Servicios -->
       <div>
-        <h3 class="footer-title">Soporte</h3>
+        <h3 class="footer-title">Plataforma & Servicios</h3>
         <ul class="footer-links">
-          <li><a href="/contacto">Contacto</a></li>
           <li>
-            <a href={platformUrl} target="_blank" rel="noopener noreferrer">
-              Acceso a plataforma ↗
+            <a
+              href={platformUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style="color: var(--color-safety-yellow); font-weight: 600; display: inline-flex; align-items: center; gap: 4px;"
+            >
+              Acceso a plataforma <span class="material-symbols-outlined" style="font-size: 16px;">open_in_new</span>
             </a>
           </li>
+          <li><a href="/servicios#almacenaje">Almacenaje</a></li>
+          <li><a href="/servicios#inspeccion">Inspección</a></li>
+          <li><a href="/servicios#limpieza">Limpieza</a></li>
+          <li><a href="/servicios#reparacion">Reparación</a></li>
         </ul>
       </div>
 
@@ -61,16 +69,22 @@ const platformUrl = 'https://www.consersa-gua.com/';
         <ul class="footer-links" style="color: var(--color-text-inverse-muted); font-size: 0.875rem;">
           <li>📍 Puerto Quetzal, Escuintla</li>
           <li>📍 Santo Tomás de Castilla, Izabal</li>
-          <li style="margin-top: 8px;">✉️ info@consersa.com</li>
-          <li>📞 +502 7828-0000</li>
+          <li style="margin-top: 12px; font-style: italic; color: rgba(255,255,255,0.6);">
+            Datos de contacto pendientes de confirmación
+          </li>
+          <li style="margin-top: 16px;">
+            <a href="/contacto" class="btn btn-yellow" style="padding: 0.5rem 1rem; font-size: 0.8125rem;">
+              Enviar consulta
+            </a>
+          </li>
         </ul>
       </div>
     </div>
 
     <!-- Footer Bottom -->
     <div class="footer-bottom">
-      <p>© 2024 CONSERSA. Parte de Grupo Ultramar. Todos los derechos reservados.</p>
-      <p>Ruta A — Maritime Industrial Standard</p>
+      <p>© 2026 CONSERSA. Parte de Grupo Ultramar. Todos los derechos reservados.</p>
+      <p>Ruta C — Logística Premium</p>
     </div>
   </div>
 </footer>
