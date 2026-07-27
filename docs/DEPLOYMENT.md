@@ -1,26 +1,29 @@
-# Vercel Deployment Guide — CONSERSA Ruta A
+# Deployment Guide — Vercel & GitHub
 
-## Overview
-This static site is optimized for deployment on **Vercel** via automatic GitHub integration from repository `Gdeleon11/consersa_ruta_a`.
+## Repository Configuration
+- **Repository:** `https://github.com/Gdeleon11/consersa_ruta_c.git`
+- **Main Branch:** `main`
+- **Development Branch:** `build/ruta-c`
 
-## Deployment Configuration
-- **Repository**: `https://github.com/Gdeleon11/consersa_ruta_a.git`
-- **Production Branch**: `main`
-- **Framework Preset**: `Astro`
-- **Build Command**: `npm run build`
-- **Output Directory**: `dist`
-- **Node.js Version**: 18+ or 20+
+## Steps to Deploy on Vercel
 
-## Step-by-Step Vercel Connection Steps
-1. Log into your **Vercel Dashboard** (`https://vercel.com`).
-2. Click **"Add New..."** -> **"Project"**.
-3. Import the GitHub repository **`Gdeleon11/consersa_ruta_a`**.
-4. Select Framework: **Astro** (Vercel automatically detects `astro.config.mjs`).
-5. Ensure Build Settings:
+1. **GitHub Sync:**
+   ```bash
+   git checkout main
+   git merge build/ruta-c
+   git push origin main
+   ```
+
+2. **Vercel Project Setup:**
+   - Import repository `Gdeleon11/consersa_ruta_c` in Vercel.
+   - Framework Preset: `Astro`
    - Build Command: `npm run build`
    - Output Directory: `dist`
-6. Click **Deploy**.
-7. Vercel will automatically generate a production URL (e.g., `https://consersa-ruta-a.vercel.app`).
+   - Node.js Version: `18.x` or `20.x`
 
-## Headers & Performance
-Custom security headers and static video caching rules are defined in `vercel.json`.
+3. **Verification Checklist:**
+   - HTTPS enabled automatically.
+   - Asset loading (video & images) verified without 404s.
+   - External link `https://www.consersa-gua.com/` working in new tab.
+   - Contact form interactive in demo mode.
+   - Clean 404 fallback routing.

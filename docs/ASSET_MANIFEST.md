@@ -1,34 +1,23 @@
-# Asset Manifest — CONSERSA Ruta A Website
+# Asset Manifest — Ruta C
 
-## Brand Logos
-| Asset Name | Format | Location | Status |
-| :--- | :--- | :--- | :--- |
-| CONSERSA Logo (Hybrid SVG) | SVG | `/images/brand/consersa-logo-hybrid.svg` | High-res vector (Official) |
-| CONSERSA Logo (Simplified SVG) | SVG | `/images/brand/consersa-logo.svg` | Vector fallback |
-| CONSERSA Logo (Transparent PNG) | PNG | `/images/brand/consersa-logo.png` | 4X Transparent |
-| CONSERSA Wordmark | SVG | `/images/brand/consersa-wordmark.svg` | Vector text |
-| Ultramar Logo | SVG | `/images/brand/ultramar-logo.svg` | Vector |
-| Ultramar Logo (Transparent PNG) | PNG | `/images/brand/ultramar-logo.png` | High-res Transparent |
+## Summary
+Todos los elementos multimedia (imágenes, logotipos y video) del proyecto han sido migrados a almacenamiento local dentro del directorio `public/` para eliminar dependencias de enlaces externos (hotlinks a `lh3.googleusercontent.com`).
 
-## Video Assets
-| Asset Name | Format | Size | Location |
-| :--- | :--- | :--- | :--- |
-| Port Hero Background Video | MP4 | ~2.65 MB | `/video/consersa-port-hero.mp4` |
-| Video Fallback Poster | JPG | ~120 KB | `/video/consersa-port-hero-poster.jpg` |
+## Brand Assets (`public/images/brand/`)
+- `consersa_logo.svg`: Logotipo oficial simplificado de CONSERSA en formato vectorial SVG.
+- `consersa_wordmark.svg`: Wordmark vectorial de CONSERSA.
+- `consersa_logo.png`: Versión PNG transparente de alta resolución (4x).
+- `ultramar_logo.svg`: Logotipo vectorial SVG de Grupo Ultramar.
+- `ultramar_logo.png`: Versión PNG transparente de Grupo Ultramar.
 
-## Downloaded Stitch Placeholders (No Hotlinks)
-All temporary external images from Google Stitch have been downloaded locally to `/images/stitch-placeholder/` to prevent dead links:
-- `hero-port.jpg`
-- `depots-aerial.jpg`
-- `depot-quetzal.jpg`
-- `depot-santo-tomas.jpg`
-- `contact-bg.jpg`
-- `contact-map.jpg`
-- `quienes-somos-hero.jpg`
-- `quienes-somos-executive.jpg`
-- `quienes-somos-hook.jpg`
-- `servicios-hero.jpg`
-- `servicio-almacenaje.jpg`
-- `servicio-inspeccion.jpg`
-- `servicio-limpieza.jpg`
-- `servicio-reparacion.jpg`
+## Media Assets (`public/video/` & `public/images/pages/`)
+- `public/video/port_hero.mp4`: Video portuario en formato MP4 comprimido para reproducción web en el hero principal.
+- `public/images/pages/hero_poster.jpg`: Poster de respaldo para el video del hero principal.
+- `public/images/pages/quienes_somos_hero.jpg`: Imagen editorial de predio e instalaciones portuarias en Quiénes somos.
+- `public/images/pages/servicios_hero.jpg`: Imagen editorial de grúa y operativa portuaria en Servicios.
+- `public/images/pages/depot_quetzal.jpg`: Fotografía representativa del Depot Puerto Quetzal.
+- `public/images/pages/depot_santo_tomas.jpg`: Fotografía representativa del Depot Santo Tomás de Castilla.
+- `public/images/pages/contacto_bg.jpg`: Fotografía nocturna de terminal de contenedores para la sección pre-footer de Contacto.
+
+## Note on Temporary Stitch Placeholders
+Las fotografías de predios y terminales son placeholders visuales descargados localmente a partir de la exportación de Google Stitch Ruta C. Podrán ser sustituidas directamente en `public/images/pages/` conservando los nombres de archivo para actualizar las imágenes reales del cliente.

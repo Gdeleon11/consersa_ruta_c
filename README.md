@@ -1,145 +1,156 @@
-# CONSERSA — Website Corporativo (Ruta A — Maritime Industrial Standard)
+# CONSERSA — Website Corporativo (Ruta C: Logística Premium)
 
-Prototipo estático funcional y navegable del nuevo sitio web corporativo de **CONSERSA**, reconstruido con alta fidelidad a partir del sistema de diseño visual **Ruta A — Corporativa portuaria / Maritime Industrial Standard** exportado desde Google Stitch.
-
----
-
-## 🚀 Tecnología Utilizada
-- **Core Framework**: [Astro 5.x](https://astro.build/) (Static Site Output)
-- **Lenguaje**: TypeScript
-- **Estilos**: Vanilla CSS con Variables de Tokens de Diseño (`src/styles/tokens.css`)
-- **Tipografías**: Google Fonts (`IBM Plex Sans` y `Inter`)
-- **Video**: HTML5 Video local optimizado con poster y fallback de accesibilidad
-- **Despliegue**: Compatible con Vercel (`vercel.json`)
+Prototipo funcional y navegable del nuevo sitio web corporativo de **CONSERSA**, desarrollado sobre la dirección visual **Ruta C — Logística Premium** exportada desde Google Stitch.
 
 ---
 
-## 📋 Rutas Obligatorias Implementadas
-- `/` — Inicio (Hero video, métricas, servicios Bento, ubicaciones, respaldo Ultramar, plataforma CTA)
-- `/quienes-somos` — Historia, misión, visión, valores corporativos y respaldo Ultramar
-- `/servicios` — Almacenaje, Inspección, Limpieza y Reparación de contenedores
-- `/depots` — Infraestructura en Puerto Quetzal y Santo Tomás de Castilla
-- `/contacto` — Formulario interactivo con validación frontend, honeypot y alertas
-- `/404` — Página de error personalizada con estética corporativa
+## 1. Objetivo del Proyecto
+
+Este prototipo tiene como propósito exclusivo la **evaluación visual y funcional** de la propuesta de rediseño web corporativo bajo el sistema visual *Maritime Industrial Standard* (Ruta C). 
+
+> [!NOTE]
+> Esta fase no incluye integración con Odoo, Odoo.sh, CRM ni APIs corporativas internas. Constituye la maqueta estática navegable de alta fidelidad que servirá de referencia posterior para la reconstrucción en Odoo 17 Website.
 
 ---
 
-## 🔗 Acceso a Plataforma Externa
-El botón **Acceso a plataforma** dirige a la plataforma existente:
-- **URL**: `https://www.consersa-gua.com/` (`target="_blank" rel="noopener noreferrer"`)
-- Ubicaciones: Header, tarjeta destacada en Homepage y Footer.
+## 2. Diferenciación Estricta: Ruta C vs. Ruta A
+
+- **Ruta C (Logística Premium):** Presenta una composición marcadamente editorial, sobria, con amplios márgenes de respiración visual, fotografías de gran formato, líneas finas, tipografía expresiva (IBM Plex Sans + Inter) y foco en presencia institucional.
+- **Ruta A:** Es una línea más densa e industrial orientada a métricas y tarjetas compactas.
+- **Exclusión:** Este repositorio (`consersa_ruta_c`) contiene **únicamente** código y assets pertenecientes a la Ruta C. No se ha incluido código ni estilos de la Ruta A.
 
 ---
 
-## 🛠️ Instalación y Ejecución Local
+## 3. Tecnología Utilizada
 
-### Requisitos Previos
+- **Core Framework:** [Astro v5](https://astro.build/)
+- **Lenguaje:** TypeScript (`strict`)
+- **Estilos:** Vanilla CSS con variables nativas de diseño (`tokens.css`, `global.css`, `components.css`)
+- **Fuentes & Iconos:** Google Fonts (`IBM Plex Sans`, `Inter`) y `Material Symbols Outlined`
+- **Sin Dependencias Pesadas:** Sin Tailwind CDN, sin React para componentes estáticos, sin librerías pesadas de animación ni Canvas WebGL.
+
+---
+
+## 4. Estructura del Proyecto
+
+```
+/
+├── docs/
+│   ├── DESIGN_SOURCE.md       # Documentación del sistema de diseño Ruta C
+│   ├── ASSET_MANIFEST.md      # Inventario de imágenes y assets locales
+│   ├── CONTENT_NOTES.md       # Verificación de contenidos oficiales
+│   ├── DEPLOYMENT.md          # Pasos para despliegue en Vercel y GitHub
+│   └── reference_screens/     # Capturas de referencia exportadas de Stitch
+├── public/
+│   ├── images/
+│   │   ├── brand/             # Logotipos vectoriales SVG y PNG (CONSERSA, Ultramar)
+│   │   └── pages/             # Imágenes editoriales locales descargadas
+│   ├── video/                 # Video portuario local (port_hero.mp4)
+│   ├── favicon.svg            # Favicon del sitio
+│   └── robots.txt             # Directivas SEO
+├── src/
+│   ├── components/
+│   │   ├── Header.astro       # Navegación fija, marca y CTA a plataforma
+│   │   ├── Footer.astro       # Pie de página institucional y respaldo Ultramar
+│   │   ├── PremiumHero.astro  # Hero principal con video background y poster
+│   │   ├── ServiceBlock.astro # Tarjetas de los 4 servicios oficiales
+│   │   ├── DepotBlock.astro   # Tarjetas de Puerto Quetzal y Santo Tomás
+│   │   ├── PlatformAccess.astro # Banner destacado de acceso a plataforma
+│   │   └── ContactForm.astro  # Formulario interactivo demo con honeypot
+│   ├── layouts/
+│   │   └── BaseLayout.astro   # Layout HTML5 semántico con metatags SEO y fuentes
+│   ├── pages/
+│   │   ├── index.astro        # Inicio (Homepage Ruta C)
+│   │   ├── quienes-somos.astro # Quiénes somos
+│   │   ├── servicios.astro    # Servicios (Adaptación oficial 4 servicios)
+│   │   ├── depots.astro       # Depots (Ubicaciones sin cifras falsas)
+│   │   ├── contacto.astro     # Contacto (Formulario demo)
+│   │   └── 404.astro          # Página de error 404
+│   └── styles/
+│       ├── tokens.css         # Variables CSS Maritime Industrial Standard
+│       ├── global.css         # Reset y utilidades tipográficas
+│       └── components.css     # Estilos de componentes
+├── astro.config.mjs
+├── package.json
+├── README.md
+└── vercel.json
+```
+
+---
+
+## 5. Rutas Navegables
+
+- `/` — Inicio (Homepage)
+- `/quienes-somos` — Quiénes somos
+- `/servicios` — Servicios
+- `/depots` — Depots y Terminales
+- `/quienes-somos#grupo-ultramar` — Enlace institucional a Grupo Ultramar
+- `/contacto` — Formulario de contacto
+- `/404` — Página 404
+
+---
+
+## 6. Instrucciones de Instalación y Desarrollo
+
+### Requisitos previos
 - Node.js `v18.0.0` o superior
 - npm `v9.0.0` o superior
 
 ### Pasos
-1. Clonar o acceder al repositorio:
-   ```bash
-   git clone https://github.com/Gdeleon11/consersa_ruta_a.git
-   cd consersa_ruta_a
-   ```
-2. Instalar dependencias:
-   ```bash
-   npm install
-   ```
-3. Iniciar servidor de desarrollo:
-   ```bash
-   npm run dev
-   ```
-4. Abrir en el navegador: `http://localhost:4321`
-
-### Build de Producción
-Para verificar la compilación estática:
 ```bash
+# 1. Clonar o acceder al repositorio
+git clone https://github.com/Gdeleon11/consersa_ruta_c.git
+cd consersa_ruta_c
+
+# 2. Cambiar a la rama de trabajo
+git checkout build/ruta-c
+
+# 3. Instalar dependencias
+npm install
+
+# 4. Iniciar servidor de desarrollo
+npm run dev
+
+# 5. Compilar para producción
 npm run build
 ```
-Los archivos de salida listos para despliegue se generarán en la carpeta `dist/`.
 
 ---
 
-## 📁 Estructura del Proyecto
+## 7. Edición y Mantenimiento
 
-```
-/
-├── public/
-│   ├── favicon.svg
-│   ├── robots.txt
-│   ├── images/
-│   │   ├── brand/               # Logos editables de CONSERSA y Ultramar
-│   │   └── stitch-placeholder/  # Imágenes locales descargadas de Stitch
-│   └── video/
-│       ├── consersa-port-hero.mp4        # Video hero horizontal 720p
-│       └── consersa-port-hero-poster.jpg # Poster frame de respaldo
-├── src/
-│   ├── components/
-│   │   ├── Header.astro         # Encabezado navegable con menú móvil
-│   │   ├── Footer.astro         # Pie de página corporativo
-│   │   ├── HeroVideo.astro      # Componente de video hero con overlay
-│   │   ├── ServiceCard.astro    # Tarjeta de servicio
-│   │   ├── DepotCard.astro      # Tarjeta de instalaciones depot
-│   │   ├── PlatformAccessCard.astro # Banner de acceso a plataforma
-│   │   └── ContactForm.astro    # Formulario con honeypot y validación
-│   ├── layouts/
-│   │   └── BaseLayout.astro     # Layout HTML principal y meta SEO
-│   ├── pages/                   # Rutas de la aplicación
-│   └── styles/
-│       ├── tokens.css           # Tokens Maritime Industrial Standard
-│       ├── global.css           # Estilos globales y utilidades
-│       └── components.css       # Estilos específicos de componentes
-├── docs/                        # Documentación complementaria
-├── vercel.json                  # Configuración de despliegue Vercel
-├── package.json
-└── README.md
-```
+### Edición de Textos
+Los textos se encuentran organizados directamente en los archivos `.astro` dentro de `src/pages/` y `src/components/`.
+
+### Reemplazo de Imágenes
+Sustituya los archivos ubicados en `public/images/pages/` conservando los nombres de archivo (`quienes_somos_hero.jpg`, `servicios_hero.jpg`, `depot_quetzal.jpg`, `depot_santo_tomas.jpg`, `contacto_bg.jpg`).
+
+### Reemplazo de Video
+Reemplace el archivo `public/video/port_hero.mp4` por la nueva versión optimizada en formato MP4.
+
+### Plataforma Externa
+El botón *"Acceso a plataforma"* apunta universalmente a `https://www.consersa-gua.com/` abriéndose en una pestaña nueva mediante `target="_blank" rel="noopener noreferrer"`.
+
+### Formulario Demo y Activación Futura
+El formulario en `src/components/ContactForm.astro` funciona actualmente en **Modo Demostración** realizando validación completa en el cliente y protección antibot con honeypot.
+
+Para activar el envío real en el futuro:
+1. Reemplazar la simulación `await new Promise(...)` en el script del componente por un llamado `fetch()` a una API Route de Astro o un servicio de backend (e.g. Odoo API, Resend, Formspree).
+2. Configurar las variables de entorno necesarias en `.env`.
 
 ---
 
-## ⚙️ Guía de Modificaciones
+## 8. Despliegue en Vercel
 
-### Cómo cambiar textos e información institucional
-- Modifique las páginas en `src/pages/*.astro`.
-- Los textos validados de Misión y Visión se encuentran en `src/pages/quienes-somos.astro`.
+Este proyecto se compila como un sitio estático compatible con Vercel.
 
-### Cómo reemplazar imágenes o logos
-- Reemplace los archivos en `public/images/brand/` para logos corporativos.
-- Para imágenes de contenido o depots, actualice `public/images/stitch-placeholder/`.
-
-### Cómo reemplazar el video del Hero
-- Reemplace `public/video/consersa-port-hero.mp4` por el nuevo archivo MP4 (mantenga formato horizontal muted/loop).
-- Actualice el póster de respaldo en `public/video/consersa-port-hero-poster.jpg`.
-
-### Cómo modificar la URL de la plataforma externa
-- En `src/components/Header.astro`, `src/components/Footer.astro` y `src/components/PlatformAccessCard.astro`, actualice la constante `platformUrl`.
+1. Conectar el repositorio `Gdeleon11/consersa_ruta_c` en Vercel.
+2. Asegurar que la rama de producción sea `main`.
+3. El archivo `vercel.json` incluye las reglas de caché de assets y encabezados de seguridad.
 
 ---
 
-## 📝 Funcionamiento del Formulario Demo
+## 9. Contenido Pendiente de Confirmación
 
-Actualmente, el formulario en `/contacto`:
-1. Valida campos obligatorios en el navegador (Nombre, Empresa, Correo, Teléfono, Mensaje, Privacidad).
-2. Verifica un campo invisible **Honeypot** (`website_hp`) para evitar bots.
-3. Muestra estado de carga y mensaje de éxito en pantalla sin almacenar datos ni conectarse a servidores de terceros.
-
-### Cómo activar envío real en el futuro
-Para conectar el formulario a un servicio de correo o CRM:
-1. Modifique el script en `src/components/ContactForm.astro`.
-2. Sustituya el `setTimeout` por una petición HTTP `fetch()` a la API del backend u Odoo 17.
-
----
-
-## ☁️ Despliegue en Vercel
-1. Conectar el repositorio **`Gdeleon11/consersa_ruta_a`** en Vercel Dashboard.
-2. Vercel detectará la configuración de **Astro** automáticamente.
-3. Desplegar desde la rama `main`.
-
----
-
-## ⚠️ Advertencia y Limitaciones
-- **Evaluación Visual**: Esta fase es exclusivamente para evaluación visual y funcional. No está conectada con Odoo, Odoo.sh ni CRM.
-- **Ruta C Excluida**: No contiene ningún recurso ni estilo de la opción Ruta C.
-- **Futura referencia Odoo 17**: Este proyecto servirá como guía de reconstrucción en plantillas QWeb, Bootstrap y SCSS cuando se migre a Odoo 17 Website.
+- **Datos de contacto:** Teléfono directo y direcciones físicas exactas de los predios (marcados en la interfaz como *"pendientes de confirmación"*).
+- **Fotografía corporativa final:** Imágenes reales en alta resolución de las operaciones en Puerto Quetzal y Santo Tomás de Castilla.
