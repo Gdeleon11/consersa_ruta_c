@@ -1,188 +1,197 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroVideo from '../components/HeroVideo.astro';
-import ServiceCard from '../components/ServiceCard.astro';
-import PlatformAccessCard from '../components/PlatformAccessCard.astro';
-
-const services = [
-  {
-    title: 'Almacenaje',
-    icon: '📦',
-    description: 'Gestión segura y eficiente de contenedores en nuestras instalaciones estratégicamente ubicadas, garantizando disponibilidad inmediata.',
-    image: '/images/stitch-placeholder/servicio-almacenaje.jpg'
-  },
-  {
-    title: 'Inspección',
-    icon: '🔍',
-    description: 'Evaluación técnica rigurosa para certificar la condición estructural de las unidades y asegurar su aptitud para la carga segura.',
-    image: '/images/stitch-placeholder/servicio-inspeccion.jpg'
-  },
-  {
-    title: 'Limpieza',
-    icon: '🧼',
-    description: 'Procesos de acondicionamiento y lavado industrial especializados para preparar los contenedores según las exigencias del cliente.',
-    image: '/images/stitch-placeholder/servicio-limpieza.jpg'
-  },
-  {
-    title: 'Reparación',
-    icon: '🛠️',
-    description: 'Servicios de mantenimiento correctivo estructural y mecánico orientados a devolver la integridad física al contenedor.',
-    image: '/images/stitch-placeholder/servicio-reparacion.jpg'
-  }
-];
+import PremiumHero from '../components/PremiumHero.astro';
+import ServiceBlock from '../components/ServiceBlock.astro';
+import DepotBlock from '../components/DepotBlock.astro';
+import PlatformAccess from '../components/PlatformAccess.astro';
 ---
 
 <BaseLayout
-  title="CONSERSA | Servicios para contenedores en Guatemala"
-  description="Soluciones integrales de almacenaje, inspección, limpieza y reparación de contenedores en Puerto Quetzal y Santo Tomás de Castilla."
+  title="CONSERSA | Soluciones Portuarias para la Gestión de Contenedores"
+  description="Servicios integrales de almacenaje, inspección, limpieza y reparación de contenedores en Puerto Quetzal y Santo Tomás de Castilla, Guatemala."
 >
   <!-- Hero Section -->
-  <HeroVideo />
+  <PremiumHero />
 
-  <!-- Indicadores de Confianza -->
+  <!-- Editorial Introduction -->
   <section class="section-padding" style="background-color: var(--color-surface);">
     <div class="container-max">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
-        <div class="metric-card">
-          <span class="metric-icon" aria-hidden="true">📅</span>
-          <div>
-            <h3 class="text-headline-md" style="color: var(--color-primary);">Desde 2004</h3>
-            <p class="text-body-md" style="color: var(--color-text-muted);">Más de 20 años de experiencia</p>
-          </div>
-        </div>
-
-        <div class="metric-card">
-          <span class="metric-icon" aria-hidden="true">🏗️</span>
-          <div>
-            <h3 class="text-headline-md" style="color: var(--color-primary);">Dos Depots</h3>
-            <p class="text-body-md" style="color: var(--color-text-muted);">Puerto Quetzal y Santo Tomás</p>
-          </div>
-        </div>
-
-        <div class="metric-card">
-          <span class="metric-icon" aria-hidden="true">🛡️</span>
-          <div>
-            <h3 class="text-headline-md" style="color: var(--color-primary);">Respaldo</h3>
-            <p class="text-body-md" style="color: var(--color-text-muted);">Pertenencia a Grupo Ultramar</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Servicios Bento Grid -->
-  <section class="section-padding" style="background-color: var(--color-surface-alt);">
-    <div class="container-max">
-      <div class="section-header section-title-bordered">
-        <h2 class="text-headline-lg">Nuestros Servicios</h2>
-        <p class="text-body-lg" style="color: var(--color-text-muted); margin-top: 8px; max-width: 680px;">
-          Soluciones profesionales adaptadas a la gestión y conservación de contenedores marítimos e industriales.
-        </p>
-      </div>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
-        {services.map(service => (
-          <ServiceCard
-            title={service.title}
-            description={service.description}
-            icon={service.icon}
-            image={service.image}
-          />
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Depots Preview Section -->
-  <section class="section-padding" style="background-color: var(--color-surface);">
-    <div class="container-max">
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;" class="depot-preview-grid">
-        <div>
-          <span style="font-family: var(--font-display); font-size: 0.75rem; font-weight: 600; color: var(--color-primary); letter-spacing: 0.08em; text-transform: uppercase;">
-            Cobertura Operativa
+      <div class="editorial-grid">
+        <div class="editorial-title-col">
+          <span class="text-label-bold" style="color: var(--color-text-muted); display: block; margin-bottom: 16px;">
+            Trayectoria y Respaldo
           </span>
-          <h2 class="text-headline-lg" style="margin-top: 8px; margin-bottom: 16px;">
-            Ubicaciones Estratégicas en Guatemala
+          <h2 class="text-headline-lg" style="color: var(--color-primary); line-height: 1.25;">
+            Facilitamos la logística de contenedores en los principales puertos de Guatemala.
           </h2>
-          <p class="text-body-lg" style="color: var(--color-text-muted); margin-bottom: 24px;">
-            Operamos en los puntos neurálgicos del comercio marítimo guatemalteco para agilizar y asegurar sus flujos logísticos.
-          </p>
-
-          <div style="display: flex; flex-direction: column; gap: 20px;">
-            <div style="display: flex; gap: 16px; align-items: flex-start;">
-              <span style="font-size: 1.5rem; color: var(--color-primary);" aria-hidden="true">📍</span>
-              <div>
-                <h3 class="text-headline-sm" style="color: var(--color-primary);">Puerto Quetzal (Atlántico / Pacífico)</h3>
-                <p class="text-body-md" style="color: var(--color-text-muted);">
-                  Instalaciones de resguardo y atención de unidades para el litoral del Pacífico.
-                </p>
-              </div>
-            </div>
-
-            <div style="display: flex; gap: 16px; align-items: flex-start;">
-              <span style="font-size: 1.5rem; color: var(--color-primary);" aria-hidden="true">📍</span>
-              <div>
-                <h3 class="text-headline-sm" style="color: var(--color-primary);">Santo Tomás de Castilla</h3>
-                <p class="text-body-md" style="color: var(--color-text-muted);">
-                  Puerta de enlace con el Atlántico con capacidad de maniobra y acondicionamiento.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div style="margin-top: 32px;">
-            <a href="/depots" class="btn btn-primary">Ver información de los Depots</a>
-          </div>
         </div>
+        <div class="editorial-text-col">
+          <p class="text-body-lg" style="color: var(--color-text-main); margin-bottom: 24px; line-height: 1.6;">
+            Desde 2004, CONSERSA presta servicios especializados en la preparación, resguardo y conservación de unidades de carga marítima y terrestre en Puerto Quetzal y Santo Tomás de Castilla.
+          </p>
+          <p class="text-body-md" style="color: var(--color-text-muted); margin-bottom: 32px; line-height: 1.6;">
+            Formamos parte de Grupo Ultramar, lo que nos permite aplicar estándares corporativos rigurosos, orientados a la continuidad y eficiencia operativa de nuestros clientes.
+          </p>
+          <a href="/quienes-somos" class="btn btn-outline-navy">
+            Conocer más sobre la empresa
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <div style="border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--color-outline);">
+  <!-- Services Section -->
+  <ServiceBlock />
+
+  <!-- Depots Section -->
+  <DepotBlock />
+
+  <!-- Editorial Section: Nuestra Brújula (Misión & Visión) -->
+  <section class="section-padding" style="background-color: var(--color-surface);">
+    <div class="container-max">
+      <div class="section-header text-center" style="max-width: 680px; margin-left: auto; margin-right: auto; margin-bottom: 64px;">
+        <span class="text-label-bold" style="color: var(--color-text-muted); display: block; margin-bottom: 12px;">
+          Enfoque Corporativo
+        </span>
+        <h2 class="text-headline-lg" style="color: var(--color-primary);">
+          Nuestra Brújula Organizacional
+        </h2>
+      </div>
+
+      <div class="compass-grid">
+        <!-- Misión Card -->
+        <article class="compass-card">
+          <div class="compass-header">
+            <span class="material-symbols-outlined compass-icon">explore</span>
+            <h3 class="text-headline-md" style="color: var(--color-primary);">Misión</h3>
+          </div>
+          <p class="text-body-md" style="color: var(--color-text-muted); line-height: 1.7;">
+            Ofrecer a nuestros clientes productos y servicios de la más alta calidad, con un servicio personalizado, moderno e innovador, donde el cliente es el motor de nuestro trabajo.
+          </p>
+        </article>
+
+        <!-- Visión Card -->
+        <article class="compass-card">
+          <div class="compass-header">
+            <span class="material-symbols-outlined compass-icon">visibility</span>
+            <h3 class="text-headline-md" style="color: var(--color-primary);">Visión</h3>
+          </div>
+          <p class="text-body-md" style="color: var(--color-text-muted); line-height: 1.7;">
+            Consolidar y mantener el liderazgo de la empresa en el mercado, integrando los objetivos de nuestros clientes, colaboradores, proveedores y accionistas, en la búsqueda constante de la mejora continua.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grupo Ultramar Support Banner -->
+  <section class="section-padding" style="background-color: var(--color-surface-alt); border-top: 1px solid var(--color-outline);">
+    <div class="container-max">
+      <div class="ultramar-support-block">
+        <div class="ultramar-logo-col">
           <img
-            src="/images/stitch-placeholder/depots-aerial.jpg"
-            alt="Vista aérea de las instalaciones de depósitos de contenedores"
-            width="600"
-            height="400"
+            src="/images/brand/ultramar_logo.svg"
+            alt="Grupo Ultramar"
+            width="180"
+            height="44"
             loading="lazy"
-            style="width: 100%; height: 380px; object-fit: cover;"
           />
         </div>
+        <div class="ultramar-text-col">
+          <h3 class="text-headline-md" style="color: var(--color-primary); margin-bottom: 12px;">
+            Respaldo de Grupo Ultramar
+          </h3>
+          <p class="text-body-md" style="color: var(--color-text-muted); line-height: 1.6; margin-bottom: 0;">
+            CONSERSA forma parte de Grupo Ultramar, organización vinculada con servicios marítimos, portuarios y logísticos en América Latina.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Respaldo Ultramar Banner -->
-  <section class="section-padding" style="background-color: var(--color-navy-deep); color: var(--color-text-inverse); text-align: center;">
-    <div class="container-max" style="max-width: 800px;">
-      <h2 class="text-headline-lg" style="color: var(--color-safety-yellow); margin-bottom: 16px;">
-        Experiencia local con respaldo regional
+  <!-- External Platform CTA Banner -->
+  <PlatformAccess />
+
+  <!-- Final Contact CTA -->
+  <section class="section-padding" style="background-color: var(--color-surface);">
+    <div class="container-max text-center" style="max-width: 640px;">
+      <h2 class="text-headline-lg" style="color: var(--color-primary); margin-bottom: 16px;">
+        ¿Requiere atención para sus operaciones?
       </h2>
-      <p class="text-body-lg" style="color: var(--color-text-inverse-muted); margin-bottom: 32px;">
-        CONSERSA forma parte del grupo de empresas Ultramar, fortaleciendo nuestra solidez operativa y estándares de servicio en la industria marítima.
+      <p class="text-body-lg" style="color: var(--color-text-muted); margin-bottom: 32px; line-height: 1.6;">
+        Póngase en contacto con nuestro equipo para atender sus consultas sobre almacenaje, inspección, limpieza o reparación de contenedores.
       </p>
-      <div style="display: inline-flex; align-items: center; justify-content: center; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); padding: 20px 40px; border-radius: var(--radius-lg);">
-        <img
-          src="/images/brand/ultramar-logo.png"
-          alt="Grupo Ultramar"
-          width="180"
-          height="44"
-          loading="lazy"
-          style="filter: brightness(0) invert(1);"
-        />
-      </div>
-    </div>
-  </section>
-
-  <!-- External Platform CTA Card Section -->
-  <section class="section-padding" style="background-color: var(--color-surface-alt);">
-    <div class="container-max">
-      <PlatformAccessCard />
+      <a href="/contacto" class="btn btn-yellow" style="padding: 0.875rem 2rem;">
+        Ir a formulario de contacto
+        <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
+      </a>
     </div>
   </section>
 </BaseLayout>
 
 <style>
+  .editorial-grid {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
+    align-items: flex-start;
+  }
+
   @media (max-width: 900px) {
-    .depot-preview-grid {
-      grid-template-columns: 1fr !important;
+    .editorial-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  .compass-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+
+  @media (max-width: 768px) {
+    .compass-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .compass-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-outline);
+    padding: 40px;
+    border-radius: var(--radius-lg);
+  }
+
+  .compass-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--color-outline);
+  }
+
+  .compass-icon {
+    font-size: 32px;
+    color: var(--color-primary);
+  }
+
+  .ultramar-support-block {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-outline);
+    padding: 40px;
+    border-radius: var(--radius-lg);
+  }
+
+  @media (max-width: 768px) {
+    .ultramar-support-block {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
     }
   }
 </style>

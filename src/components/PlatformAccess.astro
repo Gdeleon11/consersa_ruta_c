@@ -1,0 +1,54 @@
+---
+const platformUrl = 'https://www.consersa-gua.com/';
+---
+
+<section class="section-padding" style="background-color: var(--color-navy-deep); color: var(--color-surface);" aria-label="Acceso a plataforma cliente">
+  <div class="container-max">
+    <div class="platform-banner">
+      <div class="platform-banner-content">
+        <span class="text-label-bold" style="color: var(--color-safety-yellow); display: block; margin-bottom: 12px;">
+          Plataforma de Clientes
+        </span>
+        <h2 class="text-headline-lg" style="color: var(--color-surface); margin-bottom: 16px;">
+          Acceso a la Plataforma Operativa CONSERSA
+        </h2>
+        <p class="text-body-lg" style="color: var(--color-text-inverse-muted); max-width: 640px; margin-bottom: 0;">
+          Consulte la información y estado de sus operaciones de contenedores a través de nuestro portal externo de clientes.
+        </p>
+      </div>
+      <div class="platform-banner-action">
+        <a
+          href={platformUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-yellow"
+          style="padding: 1rem 2rem; font-size: 1rem;"
+        >
+          Ingresar a la plataforma
+          <span class="material-symbols-outlined" style="font-size: 20px;">open_in_new</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .platform-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: linear-gradient(135deg, rgba(0, 43, 92, 0.6) 0%, rgba(0, 26, 53, 0.9) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-lg);
+    padding: 56px;
+  }
+
+  @media (max-width: 900px) {
+    .platform-banner {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 36px;
+    }
+  }
+</style>
