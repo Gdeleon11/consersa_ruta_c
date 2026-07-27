@@ -1,0 +1,84 @@
+---
+interface ServiceItem {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+}
+
+const services: ServiceItem[] = [
+  {
+    id: 'almacenaje',
+    title: 'Almacenaje',
+    description: 'Soluciones de almacenaje para apoyar la gestión y resguardo de contenedores dentro de la operación logística.',
+    icon: 'inventory_2'
+  },
+  {
+    id: 'inspeccion',
+    title: 'Inspección',
+    description: 'Revisión de las condiciones del contenedor para identificar su estado y las necesidades de atención.',
+    icon: 'fact_check'
+  },
+  {
+    id: 'limpieza',
+    title: 'Limpieza',
+    description: 'Procesos de limpieza y acondicionamiento para preparar los contenedores de acuerdo con los requerimientos de cada operación.',
+    icon: 'cleaning_services'
+  },
+  {
+    id: 'reparacion',
+    title: 'Reparación',
+    description: 'Servicios de mantenimiento y reparación orientados a conservar los contenedores en condiciones adecuadas de operación.',
+    icon: 'build'
+  }
+];
+---
+
+<section class="section-padding" style="background-color: var(--color-background);" aria-labelledby="services-heading">
+  <div class="container-max">
+    <div class="section-header">
+      <span class="text-label-bold" style="color: var(--color-text-muted); display: block; margin-bottom: 12px;">
+        Capacidades operativas
+      </span>
+      <h2 id="services-heading" class="text-headline-lg" style="color: var(--color-primary); max-width: 600px;">
+        Servicios para la gestión de contenedores
+      </h2>
+    </div>
+
+    <div class="services-grid">
+      {
+        services.map((item) => (
+          <article class="service-card" id={item.id}>
+            <span class="material-symbols-outlined service-card-icon">{item.icon}</span>
+            <h3 class="service-card-title">{item.title}</h3>
+            <p class="service-card-desc">{item.description}</p>
+            <a href={`/contacto?servicio=${item.id}`} class="service-card-link">
+              Solicitar servicio
+              <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  @media (max-width: 1024px) {
+    .services-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

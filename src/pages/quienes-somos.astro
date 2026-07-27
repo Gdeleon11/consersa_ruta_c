@@ -1,145 +1,278 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PlatformAccess from '../components/PlatformAccess.astro';
 
 const values = [
   {
     title: 'Integridad',
-    description: 'Actuamos con honestidad, transparencia y rectitud en cada compromiso y operación logística.'
+    desc: 'Actuamos con honestidad, transparencia y coherencia en todas nuestras operaciones y relaciones comerciales.',
+    icon: 'verified_user'
   },
   {
     title: 'Pasión',
-    description: 'Dedicación constante por entregar un servicio cercano, ágil y enfocado en la satisfacción del cliente.'
+    desc: 'Demostramos compromiso y dedicación continua para superar las expectativas en la gestión de contenedores.',
+    icon: 'favorite'
   },
   {
     title: 'Excelencia',
-    description: 'Búsqueda de los más altos estándares de calidad y mejora continua en el manejo de contenedores.'
+    desc: 'Buscamos altos estándares de calidad y rigor técnico en cada inspección, reparación y resguardo.',
+    icon: 'star'
   },
   {
     title: 'Seguridad',
-    description: 'Prioridad absoluta en la protección del personal, las instalaciones y la carga resguardada.'
+    desc: 'Priorizamos la protección de las personas, las instalaciones y la carga bajo protocolos preventivos.',
+    icon: 'shield'
   }
 ];
 ---
 
 <BaseLayout
-  title="Quiénes somos | CONSERSA"
-  description="Conozca sobre CONSERSA, empresa guatemalteca fundada en 2004, su misión, visión, valores y pertenencia a Grupo Ultramar."
+  title="Quiénes Somos | CONSERSA Guatemala"
+  description="Conozca la historia, misión, visión, valores y respaldo institucional de CONSERSA desde su fundación en 2004."
 >
-  <!-- Page Header -->
-  <section class="section-padding" style="background-color: var(--color-navy-deep); color: var(--color-text-inverse);">
+  <!-- Hero Editorial Page Header -->
+  <section class="page-hero-section">
     <div class="container-max">
-      <div style="max-width: 760px;">
-        <span style="font-family: var(--font-display); font-size: 0.75rem; font-weight: 600; color: var(--color-safety-yellow); letter-spacing: 0.08em; text-transform: uppercase;">
-          Nuestra Trayectoria
-        </span>
-        <h1 class="text-display-lg" style="color: var(--color-text-inverse); margin-top: 8px; margin-bottom: 16px;">
-          Quiénes somos
-        </h1>
-        <p class="text-body-lg" style="color: var(--color-text-inverse-muted);">
-          Empresa guatemalteca especializada en brindar servicios de resguardo, inspección, acondicionamiento y mantenimiento de contenedores desde 2004.
-        </p>
-      </div>
+      <span class="text-label-bold" style="color: var(--color-safety-yellow); display: block; margin-bottom: 16px;">
+        Nuestra Identidad Institucional
+      </span>
+      <h1 class="text-display-lg" style="color: var(--color-surface); max-width: 800px; margin-bottom: 24px; font-weight: 300;">
+        Trayectoria en servicios para contenedores en Guatemala.
+      </h1>
+      <p class="text-body-lg" style="color: var(--color-text-inverse-muted); max-width: 640px;">
+        Desde 2004 acompañando las operaciones de logística marítima y terrestre en los principales litorales del país.
+      </p>
     </div>
   </section>
 
-  <!-- Company Overview & Ultramar Connection -->
+  <!-- Editorial History & Asymmetric Photo Block -->
   <section class="section-padding" style="background-color: var(--color-surface);">
     <div class="container-max">
-      <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center;" class="quienes-grid">
-        <div>
-          <h2 class="text-headline-lg" style="margin-bottom: 16px;">
-            Más de 20 años acompañando la cadena logística de Guatemala
+      <div class="history-grid">
+        <div class="history-content">
+          <span class="text-label-bold" style="color: var(--color-text-muted); display: block; margin-bottom: 12px;">
+            Fundación & Evolución
+          </span>
+          <h2 class="text-headline-lg" style="color: var(--color-primary); margin-bottom: 24px;">
+            Empresa guatemalteca especializada en logística portuaria
           </h2>
-          <p class="text-body-md" style="color: var(--color-text-muted); margin-bottom: 16px;">
-            CONSERSA inició sus operaciones en el año 2004 con la convicción de fortalecer los servicios de soporte en los principales puertos marítimos del país. A lo largo de dos décadas, hemos consolidado instalaciones estratégicas en <strong>Puerto Quetzal</strong> y <strong>Santo Tomás de Castilla</strong>.
+          <p class="text-body-lg" style="color: var(--color-text-main); margin-bottom: 20px; line-height: 1.6;">
+            CONSERSA es una empresa de capital guatemalteco que inició operaciones en el año 2004 con el propósito de brindar apoyo especializado a la cadena logística de transporte de carga por contenedor.
           </p>
-          <p class="text-body-md" style="color: var(--color-text-muted); margin-bottom: 24px;">
-            Como parte de <strong>Grupo Ultramar</strong>, integramos mejores prácticas internacionales con un conocimiento profundo del mercado local, brindando a líneas marítimas y operadores logísticos la certeza de contar con un aliado confiable y transparente.
+          <p class="text-body-md" style="color: var(--color-text-muted); margin-bottom: 20px; line-height: 1.6;">
+            Con presencia estratégica en Puerto Quetzal (Escuintla) y Santo Tomás de Castilla (Izabal), la compañía facilita operaciones integrales de almacenaje, revisión técnica, adecuación y mantenimiento de unidades.
           </p>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background-color: var(--color-surface-alt); padding: 20px; border-radius: var(--radius-lg); border: 1px solid var(--color-outline);">
-            <div>
-              <span style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--color-primary);">2004</span>
-              <p class="text-label-sm" style="color: var(--color-text-muted);">Año de fundación en Guatemala</p>
-            </div>
-            <div>
-              <span style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--color-primary);">2 Depots</span>
-              <p class="text-label-sm" style="color: var(--color-text-muted);">Atlántico y Pacífico</p>
-            </div>
-          </div>
+          <p class="text-body-md" style="color: var(--color-text-muted); line-height: 1.6;">
+            A través de nuestro trabajo diario nos enfocamos en apoyar a armadores, agencias navieras, operadores logísticos e importadores/exportadores con soluciones confiables y ágiles.
+          </p>
         </div>
-
-        <div style="border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--color-outline);">
+        <div class="history-photo">
           <img
-            src="/images/stitch-placeholder/quienes-somos-hero.jpg"
-            alt="Operaciones de puerto de CONSERSA"
-            width="600"
-            height="420"
+            src="/images/pages/quienes_somos_hero.jpg"
+            alt="Instalaciones portuarias de CONSERSA"
             loading="lazy"
-            style="width: 100%; height: 380px; object-fit: cover;"
           />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Mission & Vision Cards -->
+  <!-- Mission & Vision Section -->
   <section class="section-padding" style="background-color: var(--color-surface-alt);">
     <div class="container-max">
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;" class="mission-vision-grid">
+      <div class="section-header text-center" style="max-width: 600px; margin-left: auto; margin-right: auto; margin-bottom: 56px;">
+        <span class="text-label-bold" style="color: var(--color-text-muted); display: block; margin-bottom: 12px;">
+          Propósito & Dirección
+        </span>
+        <h2 class="text-headline-lg" style="color: var(--color-primary);">
+          Misión y Visión
+        </h2>
+      </div>
+
+      <div class="mv-grid">
         <!-- Misión -->
-        <div style="background-color: var(--color-surface); border: 1px solid var(--color-outline); border-top: 4px solid var(--color-primary); padding: 36px; border-radius: var(--radius-lg);">
-          <h2 class="text-headline-md" style="margin-bottom: 16px; display: flex; align-items: center; gap: 12px;">
-            <span>🎯</span> Misión
-          </h2>
-          <p class="text-body-lg" style="color: var(--color-text-main); line-height: 1.6;">
-            "Ofrecer a nuestros clientes productos y servicios de la más alta calidad, con un servicio personalizado, moderno e innovador, donde el cliente es el motor de nuestro trabajo."
+        <article class="mv-card">
+          <span class="material-symbols-outlined mv-icon">explore</span>
+          <h3 class="text-headline-md" style="color: var(--color-primary); margin-bottom: 16px;">Misión</h3>
+          <p class="text-body-md" style="color: var(--color-text-muted); line-height: 1.7;">
+            Ofrecer a nuestros clientes productos y servicios de la más alta calidad, con un servicio personalizado, moderno e innovador, donde el cliente es el motor de nuestro trabajo.
           </p>
-        </div>
+        </article>
 
         <!-- Visión -->
-        <div style="background-color: var(--color-surface); border: 1px solid var(--color-outline); border-top: 4px solid var(--color-safety-yellow); padding: 36px; border-radius: var(--radius-lg);">
-          <h2 class="text-headline-md" style="margin-bottom: 16px; display: flex; align-items: center; gap: 12px;">
-            <span>🔭</span> Visión
+        <article class="mv-card">
+          <span class="material-symbols-outlined mv-icon">visibility</span>
+          <h3 class="text-headline-md" style="color: var(--color-primary); margin-bottom: 16px;">Visión</h3>
+          <p class="text-body-md" style="color: var(--color-text-muted); line-height: 1.7;">
+            Consolidar y mantener el liderazgo de la empresa en el mercado, integrando los objetivos de nuestros clientes, colaboradores, proveedores y accionistas, en la búsqueda constante de la mejora continua.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Values Grid -->
+  <section class="section-padding" style="background-color: var(--color-surface);">
+    <div class="container-max">
+      <div class="section-header">
+        <span class="text-label-bold" style="color: var(--color-text-muted); display: block; margin-bottom: 12px;">
+          Cultura Institucional
+        </span>
+        <h2 class="text-headline-lg" style="color: var(--color-primary);">
+          Nuestros Valores
+        </h2>
+      </div>
+
+      <div class="values-grid">
+        {
+          values.map((v) => (
+            <article class="value-card">
+              <span class="material-symbols-outlined value-icon">{v.icon}</span>
+              <h3 class="text-headline-sm" style="color: var(--color-primary); margin-bottom: 12px;">{v.title}</h3>
+              <p class="text-body-md" style="color: var(--color-text-muted); line-height: 1.6;">
+                {v.desc}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Grupo Ultramar Section -->
+  <section id="grupo-ultramar" class="section-padding" style="background-color: var(--color-navy-deep); color: var(--color-surface);">
+    <div class="container-max">
+      <div class="ultramar-page-block">
+        <div class="ultramar-logo-wrapper">
+          <img
+            src="/images/brand/ultramar_logo.svg"
+            alt="Grupo Ultramar"
+            width="220"
+            height="54"
+            loading="lazy"
+          />
+        </div>
+        <div class="ultramar-info">
+          <span class="text-label-bold" style="color: var(--color-safety-yellow); display: block; margin-bottom: 12px;">
+            Respaldo Institucional
+          </span>
+          <h2 class="text-headline-lg" style="color: var(--color-surface); margin-bottom: 20px;">
+            Miembros de Grupo Ultramar
           </h2>
-          <p class="text-body-lg" style="color: var(--color-text-main); line-height: 1.6;">
-            "Consolidar y mantener el liderazgo de la empresa en el mercado, integrando los objetivos de nuestros clientes, colaboradores, proveedores y accionistas, en la búsqueda constante de la mejora continua."
+          <p class="text-body-lg" style="color: var(--color-text-inverse-muted); line-height: 1.6; margin-bottom: 24px;">
+            CONSERSA forma parte de Grupo Ultramar, organización vinculada con servicios marítimos, portuarios y logísticos en América Latina.
+          </p>
+          <p class="text-body-md" style="color: var(--color-text-inverse-muted); opacity: 0.85; line-height: 1.6; margin-bottom: 0;">
+            Pertenecer a este grupo respalda nuestro compromiso con la integridad, el cumplimiento regulatorio y la solidez institucional en cada terminal donde operamos.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Corporate Values -->
-  <section class="section-padding" style="background-color: var(--color-surface);">
-    <div class="container-max">
-      <div class="section-header section-title-bordered">
-        <h2 class="text-headline-lg">Nuestros Valores</h2>
-        <p class="text-body-lg" style="color: var(--color-text-muted); margin-top: 8px;">
-          Principios que guían nuestro comportamiento diario y decisiones organizacionales.
-        </p>
-      </div>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px;">
-        {values.map(val => (
-          <div style="background-color: var(--color-surface); border: 1px solid var(--color-outline); padding: 28px; border-radius: var(--radius-default);">
-            <h3 class="text-headline-sm" style="color: var(--color-primary); margin-bottom: 12px;">
-              {val.title}
-            </h3>
-            <p class="text-body-md" style="color: var(--color-text-muted);">
-              {val.description}
-            </p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <PlatformAccess />
 </BaseLayout>
 
 <style>
+  .page-hero-section {
+    background-color: var(--color-navy-deep);
+    padding-top: 160px;
+    padding-bottom: 80px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .history-grid {
+    display: grid;
+    grid-template-columns: 6fr 6fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .history-photo img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-outline);
+  }
+
   @media (max-width: 900px) {
-    .quienes-grid, .mission-vision-grid {
-      grid-template-columns: 1fr !important;
+    .history-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .history-photo img {
+      height: 280px;
+    }
+  }
+
+  .mv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+
+  @media (max-width: 768px) {
+    .mv-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .mv-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-outline);
+    padding: 44px;
+    border-radius: var(--radius-lg);
+  }
+
+  .mv-icon {
+    font-size: 36px;
+    color: var(--color-primary);
+    margin-bottom: 20px;
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  @media (max-width: 1024px) {
+    .values-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .values-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .value-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-outline);
+    padding: 32px;
+    border-radius: var(--radius-default);
+  }
+
+  .value-icon {
+    font-size: 32px;
+    color: var(--color-primary);
+    margin-bottom: 16px;
+  }
+
+  .ultramar-page-block {
+    display: grid;
+    grid-template-columns: 4fr 8fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  @media (max-width: 800px) {
+    .ultramar-page-block {
+      grid-template-columns: 1fr;
+      gap: 32px;
     }
   }
 </style>
