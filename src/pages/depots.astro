@@ -1,98 +1,248 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import DepotCard from '../components/DepotCard.astro';
-
-const depotsList = [
-  {
-    name: 'Depot Puerto Quetzal',
-    location: 'Litoral del Pacífico',
-    description: 'Instalaciones estratégicas diseñadas para responder al flujo intensivo de contenedores en el litoral del Pacífico de Guatemala.',
-    image: '/images/stitch-placeholder/depot-quetzal.jpg',
-    specs: [
-      'Almacenaje de unidades vacías y operativas',
-      'Patio de inspección y maniobras',
-      'Áreas dedicadas para lavado y reparación'
-    ]
-  },
-  {
-    name: 'Depot Santo Tomás de Castilla',
-    location: 'Litoral del Atlántico',
-    description: 'Nuestra puerta al Atlántico, ofreciendo capacidad de resguardo y acondicionamiento con rápida accesibilidad al puerto.',
-    image: '/images/stitch-placeholder/depot-santo-tomas.jpg',
-    specs: [
-      'Resguardo con control de acceso',
-      'Servicios de inspección técnica',
-      'Mantenimiento e integridad estructural'
-    ]
-  }
-];
+import DepotBlock from '../components/DepotBlock.astro';
+import PlatformAccess from '../components/PlatformAccess.astro';
 ---
 
 <BaseLayout
-  title="Depots | CONSERSA"
-  description="Conozca las instalaciones de CONSERSA en Puerto Quetzal y Santo Tomás de Castilla para el resguardo y mantenimiento de contenedores."
+  title="Depots y Terminales | CONSERSA Guatemala"
+  description="Ubicaciones estratégicas de CONSERSA en Puerto Quetzal (Pacífico) y Santo Tomás de Castilla (Atlántico), Guatemala."
 >
-  <!-- Page Banner -->
-  <section class="section-padding" style="background-color: var(--color-navy-deep); color: var(--color-text-inverse);">
+  <!-- Depots Hero Header -->
+  <section class="page-hero-section">
     <div class="container-max">
-      <div style="max-width: 760px;">
-        <span style="font-family: var(--font-display); font-size: 0.75rem; font-weight: 600; color: var(--color-safety-yellow); letter-spacing: 0.08em; text-transform: uppercase;">
-          Infraestructura Portuaria
-        </span>
-        <h1 class="text-display-lg" style="color: var(--color-text-inverse); margin-top: 8px; margin-bottom: 16px;">
-          Nuestros Depots
-        </h1>
-        <p class="text-body-lg" style="color: var(--color-text-inverse-muted);">
-          Ubicaciones clave en los dos principales puertos de Guatemala para respaldar sus operaciones logísticas en el Atlántico y el Pacífico.
-        </p>
-      </div>
+      <span class="text-label-bold" style="color: var(--color-safety-yellow); display: block; margin-bottom: 16px;">
+        Infraestructura Operativa
+      </span>
+      <h1 class="text-display-lg" style="color: var(--color-surface); max-width: 800px; margin-bottom: 24px; font-weight: 300;">
+        Depots en Puerto Quetzal y Santo Tomás de Castilla.
+      </h1>
+      <p class="text-body-lg" style="color: var(--color-text-inverse-muted); max-width: 640px;">
+        Predios estratégicamente posicionados en ambos litorales de Guatemala para la atención de contenedores.
+      </p>
     </div>
   </section>
 
-  <!-- Depots Grid -->
+  <!-- Main Depots Cards -->
+  <DepotBlock />
+
+  <!-- Detail Facilities Section -->
   <section class="section-padding" style="background-color: var(--color-surface);">
     <div class="container-max">
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;" class="depots-page-grid">
-        {depotsList.map(depot => (
-          <DepotCard
-            name={depot.name}
-            location={depot.location}
-            description={depot.description}
-            image={depot.image}
-            specs={depot.specs}
-          />
-        ))}
+      <div class="section-header">
+        <span class="text-label-bold" style="color: var(--color-text-muted); display: block; margin-bottom: 12px;">
+          Cobertura Portuaria
+        </span>
+        <h2 class="text-headline-lg" style="color: var(--color-primary);">
+          Detalle de Ubicaciones
+        </h2>
+      </div>
+
+      <div class="depot-detail-grid">
+        <!-- Depot Quetzal Detail -->
+        <article class="depot-detail-card" id="quetzal-detail">
+          <div class="depot-detail-image">
+            <img src="/images/pages/depot_quetzal.jpg" alt="Depot Puerto Quetzal" loading="lazy" />
+          </div>
+          <div class="depot-detail-info">
+            <span class="text-label-bold" style="color: var(--color-primary); display: block; margin-bottom: 8px;">
+              Litoral del Pacífico
+            </span>
+            <h3 class="text-headline-md" style="color: var(--color-primary); margin-bottom: 16px;">
+              Depot Puerto Quetzal
+            </h3>
+            <p class="text-body-md" style="color: var(--color-text-muted); line-height: 1.6; margin-bottom: 20px;">
+              Ubicado en el departamento de Escuintla, este predio brinda soporte directo a las operaciones del principal puerto de carga del Pacífico guatemalteco.
+            </p>
+            <ul class="depot-feature-list">
+              <li><span class="material-symbols-outlined">check_circle</span> Almacenaje de contenedores marítimos y terrestres.</li>
+              <li><span class="material-symbols-outlined">check_circle</span> Área acondicionada para inspección física.</li>
+              <li><span class="material-symbols-outlined">check_circle</span> Zona para limpieza y acondicionamiento.</li>
+              <li><span class="material-symbols-outlined">check_circle</span> Espacio de mantenimiento y reparación estructural.</li>
+            </ul>
+            <div class="contact-notice-box">
+              <span class="material-symbols-outlined" style="font-size: 18px;">info</span>
+              <span>Datos exactos de dirección y contacto pendientes de confirmación.</span>
+            </div>
+            <div style="margin-top: 24px;">
+              <a href="/contacto?depot=puerto-quetzal" class="btn btn-yellow">
+                Consultar sobre Puerto Quetzal
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Depot Santo Tomás Detail -->
+        <article class="depot-detail-card" id="santo-tomas-detail">
+          <div class="depot-detail-image">
+            <img src="/images/pages/depot_santo_tomas.jpg" alt="Depot Santo Tomás de Castilla" loading="lazy" />
+          </div>
+          <div class="depot-detail-info">
+            <span class="text-label-bold" style="color: var(--color-primary); display: block; margin-bottom: 8px;">
+              Litoral del Atlántico
+            </span>
+            <h3 class="text-headline-md" style="color: var(--color-primary); margin-bottom: 16px;">
+              Depot Santo Tomás de Castilla
+            </h3>
+            <p class="text-body-md" style="color: var(--color-text-muted); line-height: 1.6; margin-bottom: 20px;">
+              Ubicado en el departamento de Izabal, este predio atiende las necesidades de transporte y logística de carga en la vertiente del Atlántico.
+            </p>
+            <ul class="depot-feature-list">
+              <li><span class="material-symbols-outlined">check_circle</span> Resguardo y gestión de stock de unidades.</li>
+              <li><span class="material-symbols-outlined">check_circle</span> Servicio de inspección de estado estructural.</li>
+              <li><span class="material-symbols-outlined">check_circle</span> Lavado y acondicionamiento según requerimiento.</li>
+              <li><span class="material-symbols-outlined">check_circle</span> Trabajos de reparación de contenedores.</li>
+            </ul>
+            <div class="contact-notice-box">
+              <span class="material-symbols-outlined" style="font-size: 18px;">info</span>
+              <span>Datos exactos de dirección y contacto pendientes de confirmación.</span>
+            </div>
+            <div style="margin-top: 24px;">
+              <a href="/contacto?depot=santo-tomas" class="btn btn-yellow">
+                Consultar sobre Santo Tomás
+              </a>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- Map Placeholder Block -->
-  <section class="section-padding" style="background-color: var(--color-surface-alt);">
+  <!-- Interactive Map Placeholder Block -->
+  <section class="section-padding" style="background-color: var(--color-surface-alt); border-top: 1px solid var(--color-outline);">
     <div class="container-max">
-      <div class="section-header section-title-bordered">
-        <h2 class="text-headline-lg">Ubicación y Cobertura</h2>
-        <p class="text-body-lg" style="color: var(--color-text-muted); margin-top: 8px;">
-          Mapa conceptual de la presencia operativa de CONSERSA en Guatemala.
-        </p>
+      <div class="section-header text-center" style="max-width: 600px; margin-left: auto; margin-right: auto;">
+        <span class="text-label-bold" style="color: var(--color-text-muted); display: block; margin-bottom: 12px;">
+          Ubicación Geográfica
+        </span>
+        <h2 class="text-headline-lg" style="color: var(--color-primary);">
+          Mapa de Presencia Portuaria
+        </h2>
       </div>
 
-      <div style="background-color: var(--color-surface); border: 1px solid var(--color-outline); border-radius: var(--radius-lg); height: 400px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px;">
-        <span style="font-size: 3.5rem; margin-bottom: 16px;" aria-hidden="true">🗺️</span>
-        <h3 class="text-headline-md" style="color: var(--color-primary); margin-bottom: 8px;">
-          Mapa de Ubicaciones de Depots
-        </h3>
-        <p class="text-body-md" style="color: var(--color-text-muted); max-width: 480px;">
-          Operación permanente en Puerto Quetzal (Pacífico) y Santo Tomás de Castilla (Atlántico).
-        </p>
+      <div class="map-placeholder-container">
+        <div class="map-placeholder-content">
+          <span class="material-symbols-outlined map-icon">map</span>
+          <h3 class="text-headline-md" style="color: var(--color-primary); margin-bottom: 8px;">
+            Guatemala — Red de Depots
+          </h3>
+          <p class="text-body-md" style="color: var(--color-text-muted); max-width: 480px; margin: 0 auto 16px auto;">
+            Cobertura estratégica en Puerto Quetzal (Escuintla) y Santo Tomás de Castilla (Izabal).
+          </p>
+          <span class="map-status-pill">Espacio reservado para mapa interactivo</span>
+        </div>
       </div>
     </div>
   </section>
+
+  <PlatformAccess />
 </BaseLayout>
 
 <style>
+  .page-hero-section {
+    background-color: var(--color-navy-deep);
+    padding-top: 160px;
+    padding-bottom: 80px;
+  }
+
+  .depot-detail-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .depot-detail-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-outline);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .depot-detail-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    min-height: 320px;
+  }
+
+  .depot-detail-info {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+  }
+
   @media (max-width: 900px) {
-    .depots-page-grid {
-      grid-template-columns: 1fr !important;
+    .depot-detail-card {
+      grid-template-columns: 1fr;
     }
+    .depot-detail-image img {
+      height: 240px;
+      min-height: auto;
+    }
+    .depot-detail-info {
+      padding: 28px;
+    }
+  }
+
+  .depot-feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .depot-feature-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9375rem;
+    color: var(--color-text-main);
+  }
+
+  .depot-feature-list span {
+    color: var(--color-primary);
+    font-size: 18px;
+  }
+
+  .contact-notice-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--color-surface-container-low);
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+  }
+
+  .map-placeholder-container {
+    background-color: var(--color-surface);
+    border: 2px dashed var(--color-outline);
+    border-radius: var(--radius-lg);
+    padding: 80px 24px;
+    text-align: center;
+    margin-top: 32px;
+  }
+
+  .map-icon {
+    font-size: 48px;
+    color: var(--color-primary);
+    margin-bottom: 16px;
+  }
+
+  .map-status-pill {
+    display: inline-block;
+    background-color: var(--color-surface-alt);
+    color: var(--color-primary);
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--color-outline);
   }
 </style>

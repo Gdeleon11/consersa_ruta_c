@@ -1,0 +1,96 @@
+---
+interface DepotItem {
+  id: string;
+  name: string;
+  region: string;
+  description: string;
+  image: string;
+}
+
+const depots: DepotItem[] = [
+  {
+    id: 'puerto-quetzal',
+    name: 'Depot Puerto Quetzal',
+    region: 'Litoral del Pacífico — Escuintla, Guatemala',
+    description: 'Instalaciones orientadas a prestar servicios integrales de almacenaje, inspección, limpieza y reparación de contenedores en el área del Pacífico.',
+    image: '/images/pages/depot_quetzal.jpg'
+  },
+  {
+    id: 'santo-tomas',
+    name: 'Depot Santo Tomás de Castilla',
+    region: 'Litoral del Atlántico — Izabal, Guatemala',
+    description: 'Infraestructura operativa destinada a la atención y acondicionamiento de contenedores en el principal nodo portuario del Atlántico.',
+    image: '/images/pages/depot_santo_tomas.jpg'
+  }
+];
+---
+
+<section class="section-padding" style="background-color: var(--color-surface-alt);" aria-labelledby="depots-heading">
+  <div class="container-max">
+    <div class="section-header" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;">
+      <div>
+        <span class="text-label-bold" style="color: var(--color-text-muted); display: block; margin-bottom: 12px;">
+          Presencia en Guatemala
+        </span>
+        <h2 id="depots-heading" class="text-headline-lg" style="color: var(--color-primary);">
+          Terminales y Depots
+        </h2>
+      </div>
+      <p class="text-body-md" style="color: var(--color-text-muted); max-width: 500px;">
+        Ubicaciones estratégicas en ambos litorales del país para brindar cobertura completa a las operaciones logísticas.
+      </p>
+    </div>
+
+    <div class="depots-grid">
+      {
+        depots.map((depot) => (
+          <article class="depot-card" id={depot.id}>
+            <div class="depot-image-wrapper">
+              <img src={depot.image} alt={depot.name} loading="lazy" />
+              <div class="depot-badge">{depot.region}</div>
+            </div>
+            <div class="depot-content">
+              <h3 class="text-headline-md" style="color: var(--color-primary);">{depot.name}</h3>
+              <p class="text-body-md" style="color: var(--color-text-muted); line-height: 1.6;">
+                {depot.description}
+              </p>
+              <div class="depot-actions">
+                <a href={`/contacto?depot=${depot.id}`} class="btn btn-outline-navy" style="width: 100%;">
+                  Consultar sobre esta ubicación
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .depots-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+
+  .depot-badge {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    background-color: var(--color-navy-deep);
+    color: var(--color-surface);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    letter-spacing: 0.03em;
+  }
+
+  @media (max-width: 800px) {
+    .depots-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

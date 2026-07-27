@@ -1,374 +1,332 @@
 ---
 ---
 
-<div class="contact-form-container" id="contact-form-wrapper">
-  <form id="consersa-contact-form" class="contact-form" novalidate>
-    <!-- Honeypot anti-spam field -->
+<div class="contact-form-wrapper">
+  <!-- Demo Mode Banner -->
+  <div class="demo-notice" role="status">
+    <span class="material-symbols-outlined" style="font-size: 20px;">info</span>
+    <p>
+      <strong>Modo Demostración:</strong> Formulario de evaluación frontend sin envío de datos reales.
+    </p>
+  </div>
+
+  <form id="contact-form" class="contact-form" novalidate>
+    <!-- Honeypot Field for anti-spam -->
     <div style="display: none;" aria-hidden="true">
-      <label for="website_hp">No llenar este campo si eres humano</label>
+      <label for="website_hp">No llenar este campo:</label>
       <input type="text" id="website_hp" name="website_hp" tabindex="-1" autocomplete="off" />
     </div>
 
-    <!-- Form Header -->
-    <div class="form-header">
-      <h3 class="text-headline-md" style="color: var(--color-primary);">Formulario de Contacto</h3>
-      <p class="text-body-md" style="color: var(--color-text-muted);">
-        Complete el siguiente formulario y un representante de CONSERSA le responderá a la brevedad.
-      </p>
-    </div>
-
-    <!-- Error Alert Banner -->
-    <div id="form-error-banner" class="form-banner banner-error" role="alert" style="display: none;">
-      <span>⚠️</span>
-      <div>
-        <strong>Error en el formulario:</strong>
-        <p id="form-error-text">Por favor complete todos los campos obligatorios requeridos.</p>
-      </div>
-    </div>
-
-    <!-- Success Alert Banner -->
-    <div id="form-success-banner" class="form-banner banner-success" role="status" style="display: none;">
-      <span>✅</span>
-      <div>
-        <strong>¡Mensaje Enviado con Éxito!</strong>
-        <p>Gracias por comunicarse con CONSERSA. Su solicitud ha sido recibida en modo demostración y será procesada a la brevedad.</p>
-      </div>
-    </div>
-
-    <!-- Input Grid -->
-    <div class="form-grid">
-      <!-- Nombre Completo -->
+    <div class="form-row">
       <div class="form-group">
-        <label for="full_name" class="form-label">
-          Nombre completo <span class="required-star">*</span>
-        </label>
+        <label for="fullName" class="form-label">Nombre completo *</label>
         <input
           type="text"
-          id="full_name"
-          name="full_name"
+          id="fullName"
+          name="fullName"
           class="form-input"
+          required
           placeholder="Ej. Carlos Mendoza"
-          required
-          aria-required="true"
         />
-        <span class="field-error-msg" id="full_name_error"></span>
+        <span class="form-error" id="error-fullName"></span>
       </div>
 
-      <!-- Empresa -->
       <div class="form-group">
-        <label for="company_name" class="form-label">
-          Empresa <span class="required-star">*</span>
-        </label>
+        <label for="company" class="form-label">Empresa *</label>
         <input
           type="text"
-          id="company_name"
-          name="company_name"
+          id="company"
+          name="company"
           class="form-input"
-          placeholder="Ej. Logística Global S.A."
           required
-          aria-required="true"
+          placeholder="Ej. Logística Global S.A."
         />
-        <span class="field-error-msg" id="company_name_error"></span>
+        <span class="form-error" id="error-company"></span>
       </div>
+    </div>
 
-      <!-- Correo Electrónico -->
+    <div class="form-row">
       <div class="form-group">
-        <label for="email" class="form-label">
-          Correo electrónico <span class="required-star">*</span>
-        </label>
+        <label for="email" class="form-label">Correo electrónico *</label>
         <input
           type="email"
           id="email"
           name="email"
           class="form-input"
-          placeholder="Ej. contacto@empresa.com"
           required
-          aria-required="true"
+          placeholder="ejemplo@empresa.com"
         />
-        <span class="field-error-msg" id="email_error"></span>
+        <span class="form-error" id="error-email"></span>
       </div>
 
-      <!-- Teléfono -->
       <div class="form-group">
-        <label for="phone" class="form-label">
-          Teléfono de contacto <span class="required-star">*</span>
-        </label>
+        <label for="phone" class="form-label">Teléfono *</label>
         <input
           type="tel"
           id="phone"
           name="phone"
           class="form-input"
-          placeholder="Ej. +502 5555-1234"
           required
-          aria-required="true"
+          placeholder="+502 0000 0000"
         />
-        <span class="field-error-msg" id="phone_error"></span>
-      </div>
-
-      <!-- Servicio de Interés -->
-      <div class="form-group">
-        <label for="service_interest" class="form-label">Servicio de interés</label>
-        <select id="service_interest" name="service_interest" class="form-select">
-          <option value="Información general">Información general</option>
-          <option value="Almacenaje">Almacenaje de contenedores</option>
-          <option value="Inspección">Inspección IICL / Técnica</option>
-          <option value="Limpieza">Limpieza y reacondicionamiento</option>
-          <option value="Reparación">Reparación estructural y mecánica</option>
-        </select>
-      </div>
-
-      <!-- Ubicación o Depot -->
-      <div class="form-group">
-        <label for="location_preference" class="form-label">Ubicación / Depot</label>
-        <select id="location_preference" name="location_preference" class="form-select">
-          <option value="Puerto Quetzal">Puerto Quetzal (Pacífico)</option>
-          <option value="Santo Tomás de Castilla">Santo Tomás de Castilla (Atlántico)</option>
-          <option value="No estoy seguro">No estoy seguro / Ambos depots</option>
-        </select>
-      </div>
-
-      <!-- Mensaje -->
-      <div class="form-group col-span-full">
-        <label for="message" class="form-label">
-          Mensaje o requerimiento <span class="required-star">*</span>
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          rows="4"
-          class="form-textarea"
-          placeholder="Describa el tipo de contenedores, volumen estimado o requerimiento específico..."
-          required
-          aria-required="true"
-        ></textarea>
-        <span class="field-error-msg" id="message_error"></span>
-      </div>
-
-      <!-- Aceptación Privacidad -->
-      <div class="form-group col-span-full">
-        <label class="checkbox-label">
-          <input
-            type="checkbox"
-            id="privacy_agree"
-            name="privacy_agree"
-            required
-            aria-required="true"
-          />
-          <span>He leído y acepto la política de tratamiento de datos corporativos de CONSERSA.</span>
-        </label>
-        <span class="field-error-msg" id="privacy_agree_error"></span>
+        <span class="form-error" id="error-phone"></span>
       </div>
     </div>
 
-    <!-- Submit Button -->
-    <div class="form-actions">
-      <button type="submit" id="submit-btn" class="btn btn-yellow btn-submit">
-        <span id="btn-text">Enviar consulta a CONSERSA</span>
-        <span id="btn-spinner" class="spinner" style="display: none;"></span>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="service" class="form-label">Servicio de interés *</label>
+        <select id="service" name="service" class="form-select" required>
+          <option value="">Seleccione una opción</option>
+          <option value="almacenaje">Almacenaje</option>
+          <option value="inspeccion">Inspección</option>
+          <option value="limpieza">Limpieza</option>
+          <option value="reparacion">Reparación</option>
+          <option value="general">Información general</option>
+        </select>
+        <span class="form-error" id="error-service"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="depot" class="form-label">Ubicación o Depot *</label>
+        <select id="depot" name="depot" class="form-select" required>
+          <option value="">Seleccione una ubicación</option>
+          <option value="puerto-quetzal">Puerto Quetzal</option>
+          <option value="santo-tomas">Santo Tomás de Castilla</option>
+          <option value="no-seguro">No estoy seguro</option>
+        </select>
+        <span class="form-error" id="error-depot"></span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="message" class="form-label">Mensaje *</label>
+      <textarea
+        id="message"
+        name="message"
+        class="form-textarea"
+        required
+        placeholder="Escriba los detalles de su requerimiento..."
+      ></textarea>
+      <span class="form-error" id="error-message"></span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-checkbox-label">
+        <input type="checkbox" id="privacy" name="privacy" required />
+        <span>He leído y acepto la política de privacidad de datos. *</span>
+      </label>
+      <span class="form-error" id="error-privacy"></span>
+    </div>
+
+    <!-- Status Messages -->
+    <div id="form-status-success" class="form-status form-status-success" role="alert" style="display: none;">
+      <span class="material-symbols-outlined">check_circle</span>
+      <div>
+        <strong>¡Consulta registrada en modo demo!</strong>
+        <p>Gracias por contactar a CONSERSA. Su mensaje ha sido validado correctamente en el cliente.</p>
+      </div>
+    </div>
+
+    <div id="form-status-error" class="form-status form-status-error" role="alert" style="display: none;">
+      <span class="material-symbols-outlined">error</span>
+      <div>
+        <strong>Error en la validación</strong>
+        <p>Por favor revise los campos indicados en el formulario.</p>
+      </div>
+    </div>
+
+    <div class="form-action">
+      <button type="submit" id="submit-btn" class="btn btn-yellow" style="width: 100%; padding: 1rem;">
+        <span id="btn-text">Enviar mensaje de consulta</span>
+        <span id="btn-spinner" class="spinner" style="display: none;" aria-hidden="true"></span>
       </button>
     </div>
   </form>
 </div>
 
 <style>
-  .contact-form-container {
+  .contact-form-wrapper {
     background-color: var(--color-surface);
     border: 1px solid var(--color-outline);
     border-radius: var(--radius-lg);
     padding: 40px;
   }
 
-  .form-header {
+  .demo-notice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--color-surface-container-low);
+    border-left: 4px solid var(--color-primary);
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
     margin-bottom: 28px;
-    border-bottom: 1px solid var(--color-outline);
-    padding-bottom: 16px;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
   }
 
-  .form-grid {
+  .form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
   }
 
-  .col-span-full {
-    grid-column: 1 / -1;
+  @media (max-width: 640px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
   }
 
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .form-label {
-    font-family: var(--font-display);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--color-primary);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  .required-star {
-    color: var(--color-error);
-  }
-
-  .form-input, .form-select, .form-textarea {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1px solid var(--color-outline);
-    border-radius: var(--radius-default);
-    font-family: var(--font-body);
-    font-size: 0.9375rem;
-    color: var(--color-text-main);
-    background-color: var(--color-background);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .form-input:focus, .form-select:focus, .form-textarea:focus {
-    outline: none;
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(0, 43, 92, 0.15);
-  }
-
-  .form-input.is-invalid, .form-textarea.is-invalid {
-    border-color: var(--color-error);
-  }
-
-  .field-error-msg {
+  .form-error {
     font-size: 0.75rem;
     color: var(--color-error);
-    min-height: 16px;
+    margin-top: 4px;
+    display: block;
   }
 
-  .checkbox-label {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 0.875rem;
-    color: var(--color-text-muted);
-    cursor: pointer;
-  }
-
-  .checkbox-label input[type="checkbox"] {
-    margin-top: 3px;
-    width: 18px;
-    height: 18px;
-    accent-color: var(--color-primary);
-  }
-
-  .form-actions {
-    margin-top: 24px;
-  }
-
-  .btn-submit {
-    width: 100%;
-    padding: 14px 28px;
-    font-size: 1rem;
-  }
-
-  .form-banner {
+  .form-status {
     padding: 16px;
     border-radius: var(--radius-default);
     display: flex;
-    gap: 12px;
     align-items: flex-start;
-    margin-bottom: 24px;
+    gap: 12px;
+    margin-bottom: 20px;
     font-size: 0.875rem;
   }
 
-  .banner-error {
-    background-color: #FDF2F2;
-    border: 1px solid var(--color-error);
-    color: var(--color-error);
+  .form-status-success {
+    background-color: #E8F5E9;
+    color: #1B5E20;
+    border: 1px solid #A5D6A7;
   }
 
-  .banner-success {
-    background-color: #F0FDF4;
-    border: 1px solid var(--color-success);
-    color: var(--color-success);
+  .form-status-error {
+    background-color: #FFEBEE;
+    color: #C62828;
+    border: 1px solid #EF9A9A;
   }
 
   .spinner {
-    display: inline-block;
     width: 18px;
     height: 18px;
-    border: 2px solid rgba(0, 0, 0, 0.2);
+    border: 2px solid rgba(0,0,0,0.2);
+    border-top-color: currentColor;
     border-radius: 50%;
-    border-top-color: var(--color-navy-deep);
-    animation: spin 0.8s linear infinite;
+    animation: spin 0.6s linear infinite;
   }
 
   @keyframes spin {
     to { transform: rotate(360deg); }
   }
-
-  @media (max-width: 640px) {
-    .form-grid {
-      grid-template-columns: 1fr;
-    }
-    .contact-form-container {
-      padding: 24px;
-    }
-  }
 </style>
 
 <script>
-  const form = document.getElementById('consersa-contact-form') as HTMLFormElement | null;
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
   const btnText = document.getElementById('btn-text');
   const btnSpinner = document.getElementById('btn-spinner');
-  const errorBanner = document.getElementById('form-error-banner');
-  const successBanner = document.getElementById('form-success-banner');
+  const statusSuccess = document.getElementById('form-status-success');
+  const statusError = document.getElementById('form-status-error');
+
+  // Parse URL query params if pre-filled from service or depot
+  const urlParams = new URLSearchParams(window.location.search);
+  const selectedService = urlParams.get('servicio');
+  const selectedDepot = urlParams.get('depot');
+
+  if (selectedService && form) {
+    const serviceSelect = form.querySelector('#service') as HTMLSelectElement | null;
+    if (serviceSelect) serviceSelect.value = selectedService;
+  }
+
+  if (selectedDepot && form) {
+    const depotSelect = form.querySelector('#depot') as HTMLSelectElement | null;
+    if (depotSelect) depotSelect.value = selectedDepot;
+  }
 
   if (form) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      // Check honeypot
-      const hpField = (form.querySelector('#website_hp') as HTMLInputElement)?.value;
-      if (hpField) {
-        // Silent block for bot
+      // Reset messages
+      if (statusSuccess) statusSuccess.style.display = 'none';
+      if (statusError) statusError.style.display = 'none';
+
+      // Clear previous error messages
+      const errors = form.querySelectorAll('.form-error');
+      errors.forEach(el => el.textContent = '');
+
+      // Check Honeypot
+      const hp = (form.querySelector('#website_hp') as HTMLInputElement)?.value;
+      if (hp) {
+        console.warn('Bot detected by honeypot.');
         return;
       }
 
-      // Reset banners & field errors
-      if (errorBanner) errorBanner.style.display = 'none';
-      if (successBanner) successBanner.style.display = 'none';
-
+      // Validate fields
       let isValid = true;
-      const requiredInputs = form.querySelectorAll('[required]') as NodeListOf<HTMLInputElement | HTMLTextAreaElement>;
 
-      requiredInputs.forEach((input) => {
-        const errorSpan = document.getElementById(`${input.id}_error`);
-        if (!input.value.trim() || (input.type === 'checkbox' && !(input as HTMLInputElement).checked)) {
-          isValid = false;
-          input.classList.add('is-invalid');
-          if (errorSpan) errorSpan.textContent = 'Este campo es obligatorio.';
+      const fields = [
+        { id: 'fullName', label: 'Nombre completo' },
+        { id: 'company', label: 'Empresa' },
+        { id: 'email', label: 'Correo electrónico', type: 'email' },
+        { id: 'phone', label: 'Teléfono' },
+        { id: 'service', label: 'Servicio de interés' },
+        { id: 'depot', label: 'Ubicación o depot' },
+        { id: 'message', label: 'Mensaje' },
+        { id: 'privacy', label: 'Aceptación de privacidad', type: 'checkbox' },
+      ];
+
+      fields.forEach(f => {
+        const input = form.querySelector(`#${f.id}`) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null;
+        const errSpan = form.querySelector(`#error-${f.id}`);
+        if (!input || !errSpan) return;
+
+        if (f.type === 'checkbox') {
+          if (!(input as HTMLInputElement).checked) {
+            errSpan.textContent = 'Debe aceptar la política de privacidad.';
+            isValid = false;
+          }
+        } else if (f.type === 'email') {
+          const val = input.value.trim();
+          if (!val) {
+            errSpan.textContent = 'El correo es obligatorio.';
+            isValid = false;
+          } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+            errSpan.textContent = 'Ingrese un correo electrónico válido.';
+            isValid = false;
+          }
         } else {
-          input.classList.remove('is-invalid');
-          if (errorSpan) errorSpan.textContent = '';
+          if (!input.value.trim()) {
+            errSpan.textContent = `${f.label} es obligatorio.`;
+            isValid = false;
+          }
         }
       });
 
       if (!isValid) {
-        if (errorBanner) errorBanner.style.display = 'flex';
+        if (statusError) statusError.style.display = 'flex';
         return;
       }
 
       // Simulate loading state
-      if (submitBtn) submitBtn.disabled = true;
-      if (btnText) btnText.textContent = 'Procesando mensaje...';
-      if (btnSpinner) btnSpinner.style.display = 'inline-block';
+      if (submitBtn && btnText && btnSpinner) {
+        submitBtn.disabled = true;
+        btnText.textContent = 'Procesando...';
+        btnSpinner.style.display = 'inline-block';
+      }
 
-      setTimeout(() => {
-        if (submitBtn) submitBtn.disabled = false;
-        if (btnText) btnText.textContent = 'Enviar consulta a CONSERSA';
-        if (btnSpinner) btnSpinner.style.display = 'none';
+      await new Promise(r => setTimeout(r, 1000));
 
-        if (successBanner) successBanner.style.display = 'flex';
-        form.reset();
-      }, 1200);
+      // Success State
+      if (submitBtn && btnText && btnSpinner) {
+        submitBtn.disabled = false;
+        btnText.textContent = 'Enviar mensaje de consulta';
+        btnSpinner.style.display = 'none';
+      }
+
+      if (statusSuccess) statusSuccess.style.display = 'flex';
+      form.reset();
     });
   }
 </script>

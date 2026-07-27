@@ -3,24 +3,49 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="404 - Página no encontrada | CONSERSA"
-  description="La página que busca no existe o ha sido movida."
+  title="Página no encontrada (404) | CONSERSA"
+  description="La página solicitada no se encuentra disponible."
 >
-  <section class="section-padding" style="background-color: var(--color-surface); text-align: center; min-height: 60vh; display: flex; align-items: center;">
-    <div class="container-max" style="max-width: 600px;">
-      <span style="font-family: var(--font-display); font-size: 5rem; font-weight: 700; color: var(--color-primary); display: block; line-height: 1;">
-        404
-      </span>
-      <h1 class="text-headline-lg" style="margin-top: 16px; margin-bottom: 12px; color: var(--color-primary);">
+  <section class="error-page-section">
+    <div class="container-max text-center" style="max-width: 600px;">
+      <span class="error-code">404</span>
+      <h1 class="text-headline-lg" style="color: var(--color-surface); margin-bottom: 16px;">
         Página no encontrada
       </h1>
-      <p class="text-body-lg" style="color: var(--color-text-muted); margin-bottom: 32px;">
-        La dirección URL solicitada no está disponible o fue trasladada a otra ubicación.
+      <p class="text-body-lg" style="color: var(--color-text-inverse-muted); margin-bottom: 32px; line-height: 1.6;">
+        La dirección que ha ingresado no existe o ha sido movida dentro del portal corporativo de CONSERSA.
       </p>
-      <div style="display: flex; gap: 16px; justify-content: center;">
-        <a href="/" class="btn btn-primary">Volver al Inicio</a>
-        <a href="/servicios" class="btn btn-outline-navy">Ver Servicios</a>
+      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+        <a href="/" class="btn btn-yellow">
+          Volver a la página principal
+        </a>
+        <a href="/servicios" class="btn btn-outline-light">
+          Ver nuestros servicios
+        </a>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .error-page-section {
+    background-color: var(--color-navy-deep);
+    padding-top: 180px;
+    padding-bottom: 120px;
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .error-code {
+    font-family: var(--font-display);
+    font-size: 6rem;
+    font-weight: 700;
+    color: var(--color-safety-yellow);
+    line-height: 1;
+    display: block;
+    margin-bottom: 16px;
+    letter-spacing: -0.04em;
+  }
+</style>
