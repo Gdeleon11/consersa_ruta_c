@@ -13,3 +13,7 @@ dist/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Temporary extraction files
+stitch_ruta_c/
+*.zip
